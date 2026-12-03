@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكي الكمبيوتر الكمي | Mo Khalefa Ai</title>
+<meta name="description" content="محاكي كمبيوتر كمي بسيط بالعربي: ابني دائرة كمية بالبوابات وشوف النتيجة. من Mo Khalefa Ai">
+<style>
+:root{--bg:#10161f;--card:#18212d;--line:#2a3a4d;--tx:#e6edf3;--mut:#9fb0c3;--ac:#4fc3a1;--ac2:#6aa9ff;--warn:#e8b45a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.6}
+header{padding:18px 14px 8px;text-align:center}
+header h1{margin:0;font-size:22px}
+header .brand{color:var(--ac);font-size:13px;letter-spacing:.5px;direction:ltr}
+header p{margin:6px auto 0;color:var(--mut);font-size:14px;max-width:560px}
+main{max-width:760px;margin:auto;padding:8px 12px 90px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+h2{font-size:16px;margin:0 0 8px;color:var(--ac2)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,select{font:inherit;color:var(--tx);background:#223044;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:active{transform:scale(.97)}
+button.sel{background:var(--ac);color:#08211a;border-color:var(--ac);font-weight:700}
+button.go{background:var(--ac2);color:#06162e;font-weight:700;border-color:var(--ac2)}
+.gate{min-width:46px;direction:ltr;font-weight:700}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 0}
+#wrap{overflow-x:auto;padding-bottom:4px;direction:ltr}
+table.circ{border-collapse:collapse;margin:0 auto}
+table.circ td{width:44px;height:44px;padding:0;text-align:center;position:relative}
+table.circ td.lab{width:50px;color:var(--mut);font-size:13px;direction:ltr;font-family:monospace}
+.cell{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.cell:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#3a4d63}
+.cell.v:after{content:"";position:absolute;left:50%;width:2px;background:var(--ac);top:0;bottom:0;margin-left:-1px}
+.cell.vt:after{top:50%}.cell.vb:after{bottom:50%}
+.box{position:relative;z-index:2;width:34px;height:34px;border-radius:8px;background:var(--ac);color:#08211a;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.dot{position:relative;z-index:2;width:14px;height:14px;border-radius:50%;background:var(--ac)}
+.tgt{position:relative;z-index:2;width:30px;height:30px;border-radius:50%;border:3px solid var(--ac);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--ac);font-weight:700;line-height:1}
+.pend .box,.pend .dot{outline:3px solid var(--warn)}
+.empty{position:absolute;inset:0;z-index:3}
+.bars .b{display:flex;align-items:center;gap:8px;margin:4px 0;direction:ltr;font-family:monospace;font-size:13px}
+.bars .n{width:70px;text-align:right}
+.bars .t{flex:1;background:#0e141c;border-radius:6px;height:20px;overflow:hidden}
+.bars .f{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));min-width:2px}
+.bars .p{width:92px;text-align:left;color:var(--mut)}
+table.st{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;font-family:monospace}
+table.st td,table.st th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+.note{color:var(--warn);font-size:13px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 12px 100px}
+footer b{color:var(--ac)}
+#fb{position:fixed;bottom:14px;left:14px;z-index:20;background:#25D366;color:#06260f;font-weight:700;border:0;border-radius:30px;padding:11px 18px;text-decoration:none;box-shadow:0 4px 14px #0008;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">Mo Khalefa Ai</div>
+<h1>⚛️ محاكي الكمبيوتر الكمي</h1>
+<p>ابني دائرة كمية بالبوابات، واضغط «شغّل» وشوف النتيجة. ده محاكي على موبايلك، مش جهاز كمي حقيقي.</p>
+</header>
+<main>
+<section>
+<h2>١) الدائرة</h2>
+<div class="row" style="margin-bottom:8px">
+<label>عدد الكيوبتات:</label>
+<select id="nq"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+<button id="undo">↩ تراجع</button>
+<button id="clr">🗑 مسح</button>
+</div>
+<div class="row" id="pal"></div>
+<p class="hint" id="hint">اختار بوابة من فوق وبعدين اضغط على المكان اللي عايزها فيه. اضغط على بوابة موجودة عشان تمسحها.</p>
+<div id="wrap"><table class="circ" id="circ"></table></div>
+</section>
+<section>
+<h2>٢) أمثلة جاهزة</h2>
+<div class="pre" id="pre"></div>
+<p class="hint" id="exinfo"></p>
+</section>
+<section>
+<div class="row"><button class="go" id="run">▶ شغّل (قياس)</button>
+<label>عدد المرات:</label><select id="shots"><option>100</option><option selected>1024</option><option>10000</option></select></div>
+<p class="hint">كل مرة قياس بتدي نتيجة واحدة عشوائية حسب الاحتمالات، فبنكرر ونعدّ.</p>
+</section>
+<section>
+<h2>٣) النتيجة</h2>
+<div class="bars" id="bars"><p class="hint">اضغط «شغّل» عشان تشوف النتائج.</p></div>
+</section>
+<section>
+<h2>الحالة الكمية (قبل القياس)</h2>
+<div id="state"></div>
+<p class="hint">الأرقام دي بتبان في المحاكي بس. في جهاز حقيقي ما تقدرش تشوفها، تشوف نتايج القياس بس.</p>
+</section>
+<section>
+<h2>إيه اللي يعمله وإيه اللي ما يعملوش</h2>
+<ul class="hint" style="padding-right:18px">
+<li>من ١ لـ ٦ كيوبتات و١٢ خطوة، والحساب مظبوط بالرياضة (مش تقريب).</li>
+<li>البوابات: H, X, Y, Z, S, T, و CNOT, CZ, SWAP.</li>
+<li>مفيش ضوضاء ولا أخطاء زي الأجهزة الحقيقية، النتيجة مثالية.</li>
+<li>ده محاكي على الكمبيوتر العادي، فمش أسرع من الكمبيوتر العادي ولا بيكسر تشفير.</li>
+<li>كل كيوبت زيادة بيضاعف الحساب، عشان كده المحاكي محدود بـ ٦.</li>
+</ul>
+</section>
+</main>
+<footer>© 2026 <b>Mo Khalefa Ai</b> · Mohamed Khalefa · كل الحقوق محفوظة</footer>
+<a id="fb" target="_blank" rel="noopener" href="https://wa.me/201094645454?text=%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%AD%D8%A7%D9%83%D9%8A%20%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1%20%D8%A7%D9%84%D9%83%D9%85%D9%8A%20%D8%A5%D9%86%D9%87">💬 يهمني رأيك</a>
+<script>
+const MAXC=12;
+const S2=Math.SQRT1_2;
+const G1={ // [[a,b],[c,d]] as [re,im] pairs
+ H:[[S2,0],[S2,0],[S2,0],[-S2,0]],
+ X:[[0,0],[1,0],[1,0],[0,0]],
+ Y:[[0,0],[0,-1],[0,1],[0,0]],
+ Z:[[1,0],[0,0],[0,0],[-1,0]],
+ S:[[1,0],[0,0],[0,0],[0,1]],
+ T:[[1,0],[0,0],[0,0],[S2,S2]]
+};
+let nq=3,cols=[],sel='H',pend=null,hist=[];
+const $=id=>document.getElementById(id);
+function opCells(o){return o.t?[o.c,o.t]:[o.q]}
+function empty(){return Array.from({length:MAXC},()=>[])}
+cols=empty();
+function snap(){hist.push(JSON.stringify(cols));if(hist.length>60)hist.shift()}
+// simulation
+function simulate(){
+ const N=1<<nq;let re=new Float64Array(N),im=new Float64Array(N);re[0]=1;
+ for(const col of cols)for(const o of col){
+  if(opCells(o).some(q=>q>=nq))continue;
+  if(G1[o.g]){const m=G1[o.g],b=1<<o.q;
+   for(let i=0;i<N;i++){if(i&b)continue;const j=i|b;
+    const ar=re[i],ai=im[i],br=re[j],bi=im[j];
+    re[i]=m[0][0]*ar-m[0][1]*ai+m[1][0]*br-m[1][1]*bi;
+    im[i]=m[0][0]*ai+m[0][1]*ar+m[1][0]*bi+m[1][1]*br;
+    re[j]=m[2][0]*ar-m[2][1]*ai+m[3][0]*br-m[3][1]*bi;
+    im[j]=m[2][0]*ai+m[2][1]*ar+m[3][0]*bi+m[3][1]*br;}
+  }else if(o.g==='CNOT'){const cb=1<<o.c,tb=1<<o.t;
+   for(let i=0;i<N;i++){if((i&cb)&&!(i&tb)){const j=i|tb;[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+  }else if(o.g==='CZ'){const cb=1<<o.c,tb=1<<o.t;
+   for(let i=0;i<N;i++){if((i&cb)&&(i&tb)){re[i]=-re[i];im[i]=-im[i]}}
+  }else if(o.g==='SWAP'){const a=1<<o.c,b=1<<o.t;
+   for(let i=0;i<N;i++){if((i&a)&&!(i&b)){const j=(i^a)|b;[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+  }
+ }
+ return {re,im};
+}
+function ket(i){return `<bdi dir="ltr">|${label(i)}&#x27E9;</bdi>`}
+function label(i){let s='';for(let k=0;k<nq;k++)s+=(i>>k)&1;return s}
+window.__sim=simulate;window.__set=(n,c)=>{nq=n;cols=c};
+// UI
+const GATES=['H','X','Y','Z','S','T','CNOT','CZ','SWAP'];
+function buildPal(){const p=$('pal');p.innerHTML='';GATES.forEach(g=>{const b=document.createElement('button');b.className='gate'+(g===sel?' sel':'');b.textContent=g;b.onclick=()=>{sel=g;pend=null;buildPal();hint();render()};p.appendChild(b)})}
+function hint(){const two=['CNOT','CZ','SWAP'].includes(sel);
+ $('hint').textContent=two?(pend?'دلوقتي اضغط على الخط التاني في نفس العمود.':(sel==='SWAP'?'اضغط على أول كيوبت وبعدين التاني في نفس العمود.':'اضغط على كيوبت التحكم (النقطة) وبعدين الهدف في نفس العمود.')):'اختار بوابة من فوق وبعدين اضغط على المكان اللي عايزها فيه. اضغط على بوابة موجودة عشان تمسحها.'}
+function find(c,q){return cols[c].find(o=>opCells(o).includes(q))}
+function render(){
+ const t=$('circ');t.innerHTML='';
+ const used=Math.min(MAXC,Math.max(8,1+Math.max(-1,...cols.map((c,i)=>c.length?i:-1))+1));
+ for(let q=0;q<nq;q++){const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="lab">q${q}</td>`;
+  for(let c=0;c<used;c++){const td=document.createElement('td');const o=find(c,q);
+   let h='<div class="cell';let inner='';
+   if(o){
+    if(o.t!==undefined){const lo=Math.min(o.c,o.t),hi=Math.max(o.c,o.t);
+     if(q>lo&&q<hi)h+=' v';else if(q===lo)h+=' v vt';else h+=' v vb';
+     if(o.g==='CNOT')inner=q===o.c?'<div class="dot"></div>':'<div class="tgt">+</div>';
+     else if(o.g==='CZ')inner='<div class="dot"></div>';
+     else inner='<div class="tgt" style="border-radius:8px;font-size:16px">×</div>';
+     if(q>lo&&q<hi)inner='';
+    }else inner=`<div class="box">${o.g}</div>`;
+   }
+   if(pend&&pend.c===c&&pend.q===q)h+=' pend';
+   if(pend&&pend.c===c&&pend.q===q&&!o)inner='<div class="dot"></div>';
+   td.innerHTML=h+'">'+inner+'</div><div class="empty"></div>';
+   td.onclick=()=>tap(c,q);tr.appendChild(td)}
+  t.appendChild(tr)}
+}
+function tap(c,q){
+ const o=find(c,q);const two=['CNOT','CZ','SWAP'].includes(sel);
+ if(pend){
+  if(pend.c===c&&pend.q!==q&&!o){snap();cols[c]=cols[c].filter(x=>!opCells(x).includes(pend.q));cols[c].push({g:sel,c:pend.q,t:q});pend=null;hint();render();return}
+  pend=null;hint();
+ }
+ if(o){snap();cols[c]=cols[c].filter(x=>x!==o);render();return}
+ if(two){pend={c,q};hint();render();return}
+ snap();cols[c].push({g:sel,q});render();
+}
+$('nq').onchange=e=>{nq=+e.target.value;pend=null;render();showState()};
+$('undo').onclick=()=>{if(hist.length){cols=JSON.parse(hist.pop());pend=null;render();showState()}};
+$('clr').onclick=()=>{snap();cols=empty();pend=null;render();showState();$('bars').innerHTML='<p class="hint">اضغط «شغّل» عشان تشوف النتائج.</p>'};
+const PRE=[
+ {n:'تراكب (H)',q:1,d:'بوابة H بتخلي الكيوبت ٠ و١ بنفس الاحتمال. هتلاقي النتيجة تقريبًا نص ونص.',c:[[{g:'H',q:0}]]},
+ {n:'التشابك (Bell)',q:2,d:'كيوبتين متشابكين: النتيجة يا ٠٠ يا ١١ بس، عمرها ما تطلع ٠١ أو ١٠.',c:[[{g:'H',q:0}],[{g:'CNOT',c:0,t:1}]]},
+ {n:'GHZ (٣ كيوبت)',q:3,d:'٣ كيوبتات متشابكين: يا ٠٠٠ يا ١١١.',c:[[{g:'H',q:0}],[{g:'CNOT',c:0,t:1}],[{g:'CNOT',c:1,t:2}]]},
+ {n:'عشوائي كامل',q:3,d:'H على كل كيوبت: ٨ نتايج بنفس الاحتمال.',c:[[{g:'H',q:0},{g:'H',q:1},{g:'H',q:2}]]},
+ {n:'بحث Grover',q:2,d:'خوارزمية جروفر بتدور على الرقم ١١ وبتلاقيه بنسبة ١٠٠٪ في خطوة واحدة.',c:[[{g:'H',q:0},{g:'H',q:1}],[{g:'CZ',c:0,t:1}],[{g:'H',q:0},{g:'H',q:1}],[{g:'X',q:0},{g:'X',q:1}],[{g:'CZ',c:0,t:1}],[{g:'X',q:0},{g:'X',q:1}],[{g:'H',q:0},{g:'H',q:1}]]},
+ {n:'نقل الحالة (SWAP)',q:2,d:'بنقلب الكيوبت الأول ١ وبنبدّله مع التاني، فالنتيجة ٠١.',c:[[{g:'X',q:0}],[{g:'SWAP',c:0,t:1}]]}
+];
+function buildPre(){const p=$('pre');PRE.forEach(e=>{const b=document.createElement('button');b.textContent=e.n;b.onclick=()=>{snap();nq=e.q;$('nq').value=e.q;cols=empty();e.c.forEach((c,i)=>cols[i]=JSON.parse(JSON.stringify(c)));pend=null;$('exinfo').textContent=e.d;render();showState();runIt()};p.appendChild(b)})}
+function showState(){
+ const {re,im}=simulate();const N=1<<nq;let h='<table class="st"><tr><th>الحالة</th><th>السعة</th><th>الاحتمال</th></tr>';let shown=0;
+ for(let i=0;i<N&&shown<24;i++){const p=re[i]**2+im[i]**2;if(p<1e-9)continue;shown++;
+  const r=re[i].toFixed(3),m=Math.abs(im[i]).toFixed(3),sg=im[i]<0?'-':'+';
+  h+=`<tr><td>${ket(i)}</td><td>${r} ${sg} ${m}i</td><td>${(p*100).toFixed(1)}%</td></tr>`}
+ $('state').innerHTML=h+'</table>'}
+function runIt(){
+ const {re,im}=simulate();const N=1<<nq,shots=+$('shots').value;
+ const pr=Array.from({length:N},(_,i)=>re[i]**2+im[i]**2);
+ const cum=[];let a=0;pr.forEach(p=>{a+=p;cum.push(a)});
+ const cnt=new Array(N).fill(0);
+ for(let s=0;s<shots;s++){const r=Math.random()*a;let lo=0,hi=N-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<r)lo=m+1;else hi=m}cnt[lo]++}
+ const rows=cnt.map((c,i)=>({i,c})).filter(x=>x.c>0).sort((x,y)=>y.c-x.c).slice(0,16);
+ const mx=rows[0].c;
+ $('bars').innerHTML=rows.map(x=>`<div class="b"><span class="n">${ket(x.i)}</span><div class="t"><div class="f" style="width:${x.c/mx*100}%"></div></div><span class="p">${x.c} (${(x.c/shots*100).toFixed(1)}%)</span></div>`).join('')+(cnt.filter(c=>c>0).length>16?'<p class="hint">معروض أعلى ١٦ نتيجة بس.</p>':'');
+ showState();
+}
+$('run').onclick=runIt;
+buildPal();buildPre();render();showState();
+const hs=location.hash.match(/p=(\d)/);if(hs){PRE[+hs[1]]&&document.querySelectorAll('#pre button')[+hs[1]].click()}
+</script>
+</body>
+</html>
